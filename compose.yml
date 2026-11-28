@@ -17,6 +17,8 @@ services:
   jupyter:
     image: quay.io/jupyter/pyspark-notebook:latest
     container_name: jupyter
+    mem_limit: ${JUPYTER_MEM_LIMIT:-2g}
+    cpus: ${JUPYTER_CPUS:-2}
     ports:
       - "8888:8888"   # JupyterLab -> http://localhost:8888/lab?token=projet
       - "4040:4040"   # Spark UI   -> http://localhost:4040 (session Spark active)

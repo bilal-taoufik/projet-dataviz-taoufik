@@ -80,7 +80,7 @@ def _installer_delta_python(version):
         return r.returncode == 0
 
 
-def creer_session(nom="cours", lac=True, delta=True, postgres=True, memoire="4g"):
+def creer_session(nom="cours", lac=True, delta=True, postgres=True, memoire="4g", coeurs="*"):
     """Crée une session Spark locale, branchée sur le data lake S3 et PostgreSQL."""
     v = _sonder_versions()
     spark_mm = ".".join(v["spark"].split(".")[:2])
@@ -108,7 +108,7 @@ def creer_session(nom="cours", lac=True, delta=True, postgres=True, memoire="4g"
 
     b = (SparkSession.builder
          .appName(nom)
-         .master("local[*]")
+         .master(f"local[{coeurs}]")
          .config("spark.driver.memory", memoire)
          .config("spark.sql.session.timeZone", "America/New_York"))
     if paquets:
