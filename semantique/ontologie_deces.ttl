@@ -1,0 +1,23 @@
+@prefix dec: <https://example.org/dataviz/deces#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dec:Departement a owl:Class ;
+    rdfs:label "Département du lieu de décès"@fr .
+dec:BilanAnnuel a owl:Class ;
+    rdfs:label "Nombre de décès dans un département pour une année"@fr .
+
+dec:concerne a owl:ObjectProperty ;
+    rdfs:domain dec:BilanAnnuel ; rdfs:range dec:Departement .
+
+dec:code a owl:DatatypeProperty ;
+    rdfs:domain dec:Departement ; rdfs:range xsd:string .
+dec:ecartAnnuel a owl:DatatypeProperty ;
+    rdfs:domain dec:Departement ; rdfs:range xsd:decimal .
+dec:variationPct a owl:DatatypeProperty ;
+    rdfs:domain dec:Departement ; rdfs:range xsd:decimal .
+dec:annee a owl:DatatypeProperty ;
+    rdfs:domain dec:BilanAnnuel ; rdfs:range xsd:integer .
+dec:nbDeces a owl:DatatypeProperty ;
+    rdfs:domain dec:BilanAnnuel ; rdfs:range xsd:integer .
