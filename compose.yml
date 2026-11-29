@@ -90,6 +90,22 @@ services:
     depends_on:
       - postgres
 
+  # --- Tableau de bord Streamlit --------------------------------------------
+  app:
+    profiles: ["app"]
+    build: ./app
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./app/app.py:/app/app.py:ro
+    environment:
+      PG_HOST: postgres
+      PG_DB: ${PG_DB:-deces}
+      PG_USER: ${PG_USER:-projet}
+      PG_PASSWORD: ${PG_PASSWORD:-projet}
+    depends_on:
+      - postgres
+
   # --- Serveur SPARQL (profil « semantique ») -----------------------------------
   fuseki:
     profiles: ["semantique"]
