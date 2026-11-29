@@ -8,6 +8,8 @@
 4. [Structure des données](#structure-des-données)
 5. [Persona](#persona)
 6. [Problématique](#problématique)
+7. [Lancement du projet](#lancement-du-projet)
+8. [Liens des services](#liens-des-services)
 
 ## Présentation du projet
 
@@ -95,3 +97,50 @@ Le tableau de bord sera utilisé lors de la préparation d'articles ou de report
 L'objectif du dashboard est de permettre au journaliste d'identifier rapidement les tendances importantes et de les présenter au grand public à travers des visualisations simples et compréhensibles.
 
 Décision éditoriale : sélectionner les départements à étudier en priorité pour préparer un article sur l'évolution des décès durant la période 2020-2022.
+
+## Lancement du projet
+
+Depuis la racine du dépôt, créez le fichier `.env` à partir de `.env.example` s’il n’existe pas encore.
+
+```bash
+cp .env.example .env
+```
+
+Téléchargez les données, vérifiez votre environnement, puis démarrez les services de base.
+
+```bash
+bash scripts/telecharger_donnees.sh
+bash scripts/diagnostics.sh
+docker compose up -d --build
+```
+
+Dans JupyterLab, exécutez les notebooks [Bronze](notebooks/02_bronze.ipynb), [Silver](notebooks/03_silver.ipynb) et [Gold](notebooks/04_gold.ipynb) dans cet ordre. Une fois les tables Gold exportées dans PostgreSQL, lancez Streamlit.
+
+```bash
+docker compose --profile app up -d --build
+```
+
+## Liens des services
+
+| Service | Adresse |
+| --- | --- |
+| PostgreSQL via Adminer | [localhost:8080](http://localhost:8080) |
+| Tableau de bord Streamlit | [localhost:8501](http://localhost:8501) |
+| Console RustFS | [localhost:9001](http://localhost:9001) |
+| JupyterLab | [localhost:8888/lab](http://localhost:8888/lab?token=projet) |
+
+Le lien JupyterLab utilise le jeton par défaut. Si vous avez modifié `JUPYTER_TOKEN` dans `.env`, utilisez votre jeton.
+
+### Commandes utiles
+
+```bash
+docker compose --profile "*" ps    # Afficher l’état des services
+docker compose down               # Arrêter les services de base
+docker compose --profile "*" down  # Arrêter tous les services et conserver les volumes
+```
+
+Pour réinitialiser le projet, la commande suivante **supprime également les volumes de données**.
+
+```bash
+docker compose --profile "*" down -v
+```
